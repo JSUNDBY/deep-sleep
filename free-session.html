@@ -1,280 +1,183 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Session - Deep Sleep - Superthoughts</title>
-<meta name="description" content="Listen to your complimentary guided deep sleep session from Superthoughts.">
-<link rel="canonical" href="https://deep-sleep.superthoughts.com/free-session.html">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://deep-sleep.superthoughts.com/free-session.html">
-<meta property="og:title" content="Your Complimentary Deep Sleep Session: Superthoughts">
-<meta property="og:description" content="Listen to your complimentary 14-minute guided deep sleep session. Find a quiet place, press play, and let go.">
-<meta property="og:image" content="https://deep-sleep.superthoughts.com/images/og.png">
-<meta property="og:site_name" content="Superthoughts">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Your Complimentary Deep Sleep Session: Superthoughts">
-<meta name="twitter:description" content="Listen to your complimentary 14-minute guided deep sleep session.">
-<meta name="twitter:image" content="https://deep-sleep.superthoughts.com/images/og.png">
-
-<script src="consent.js" data-ga="G-S151YE55PJ" data-privacy="privacy.html" defer></script>
-
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F3EF'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23161615' stroke-width='1.5'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="superthoughts.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Deep Sleep · Free 14-Minute Meditation · Superthoughts</title>
+  <link rel="stylesheet" href="superthoughts.css">
+  <link rel="stylesheet" href="retirement.css">
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body class="retirement">
+  <header class="masthead shell">
+    <a class="brand" href="https://superthoughts.com/">Superthoughts</a>
+  </header>
 
-<header class="wrap">
-  <nav class="nav" aria-label="Primary">
-    <a class="wordmark" href="https://superthoughts.com">Superthoughts</a>
-    <ul>
-      <li><a href="https://superthoughts.com/library.html">Library</a></li>
-      <li><a href="https://superthoughts.com/about.html">About</a></li>
-      <li><a href="#listen">Listen</a></li>
-    </ul>
-  </nav>
-</header>
-
-<main id="main" class="wrap">
-
-  <section class="hero grid" id="listen">
-    <h1 class="rise"><span id="welcomeName">Welcome</span>, your session is ready.</h1>
-    <p class="lede rise">Find a quiet, comfortable place. Dim the lights if you can. Press play when you're ready to let the night in.</p>
-
-    <div class="work rise">
-      <div class="field" id="field" aria-hidden="true"><canvas id="canvas"></canvas></div>
-      <div class="labelrow">
-        <div class="meta">
-          <span class="title">Deep Sleep: Arrival</span>
-          <span class="small">Guided by Josh Sundby</span>
-          <span class="small">14:00</span>
-          <span class="small">Complimentary</span>
-          <span class="small status" id="status" aria-live="polite">Idle</span>
+  <main class="shell">
+    <section class="listening" id="listen" aria-labelledby="title">
+      <h1 id="title">Deep Sleep</h1>
+      <p>The original 14-minute guided meditation by Josh Sundby.</p>
+      <div class="arrival-player">
+        <div class="arrival-art" aria-hidden="true"></div>
+        <div class="labelrow">
+          <div class="meta">
+            <span class="title">Free session</span>
+            <span class="small">Guided by Josh Sundby</span>
+            <span class="small">14:00</span>
+            <span class="small status" id="status" aria-live="polite">Ready</span>
+          </div>
+          <button class="play" id="play" type="button" aria-pressed="false" aria-label="Play Deep Sleep">
+            <svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5v13l11-6.5z"/></svg>
+            <svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg>
+          </button>
         </div>
-        <button class="play" id="play" aria-pressed="false" aria-label="Play Arrival" data-title="Arrival">
-          <svg class="go" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2.5v13l11-6.5z"/></svg>
-          <svg class="pause" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg>
-        </button>
+        <div class="seek" id="progressBar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="progressFill"></div></div>
+        <div class="controls">
+          <button class="textbtn" id="rewindBtn" type="button" aria-label="Rewind 15 seconds">Back 15s</button>
+          <button class="textbtn" id="forwardBtn" type="button" aria-label="Forward 15 seconds">Forward 15s</button>
+          <button class="textbtn" id="speedBtn" type="button" aria-label="Playback speed">1x</button>
+          <button class="textbtn" id="muteBtn" type="button" aria-pressed="false">Mute</button>
+          <span class="small times"><span id="currentTime">0:00</span> / <span id="totalTime">14:00</span></span>
+        </div>
+        <audio id="audio" src="https://superthoughts-audio.b-cdn.net/deep-sleep/00%20-%20Deep%20Sleep%20-%20Comp%20Session.mp3" crossorigin="anonymous" preload="metadata"></audio>
       </div>
-      <div class="seek" id="progressBar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="progressFill"></div></div>
-      <div class="controls">
-        <button class="textbtn" id="rewindBtn" type="button" aria-label="Rewind 15 seconds">Back 15s</button>
-        <button class="textbtn" id="forwardBtn" type="button" aria-label="Forward 15 seconds">Forward 15s</button>
-        <button class="textbtn" id="speedBtn" type="button" aria-label="Playback speed">1x</button>
-        <button class="textbtn" id="muteBtn" type="button" aria-pressed="false">Mute</button>
-        <span class="small times"><span id="currentTime">0:00</span> / <span id="totalTime">0:00</span></span>
-      </div>
-      <audio id="audio" src="https://superthoughts-audio.b-cdn.net/deep-sleep/00%20-%20Deep%20Sleep%20-%20Comp%20Session.mp3" crossorigin="anonymous" preload="metadata"></audio>
-      <p class="measure" style="margin-top:32px">Listen to this as you settle in for the night. Let your eyes close when they're ready. There is nothing you need to do except follow the guidance and let your body respond.</p>
-      <div class="post measure" id="postListen">
-        <p>How did that feel?</p>
-        <p>That was one session. The full program has seven more, each building on the last.</p>
-        <p><a class="cta" href="#offer">See the full program</a></p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="bridge grid" id="bridge">
-    <div class="lead"><h2>Imagine falling asleep like this every single night.</h2></div>
-    <div class="body measure">
-      <p class="label">This is just the beginning</p>
-      <p>What you just experienced is one session from a complete eight-session program. Each recording builds on the last, training your nervous system for consistent, restful sleep.</p>
-    </div>
-  </section>
-
-  <section class="offer grid" id="offer">
-    <div class="lead">
-      <h2>Eight sessions that retrain your sleep.</h2>
-      <p class="measure" style="margin-top:24px">Each recording is designed for a specific part of the sleep experience. By the end, rest isn't something you chase. It's something your body does.</p>
-    </div>
-    <div class="body measure">
-      <p class="label">Complete program</p>
-      <h3 style="margin-top:8px">Superthoughts: Deep Sleep</h3>
-      <p class="price" style="margin-top:24px">$49 once, separate from Superthoughts membership.</p>
-      <p>Your purchase includes lifetime access to Deep Sleep.</p>
-      <ul class="lines">
-        <li>8 guided sleep recordings</li>
-        <li>165 minutes of professional audio</li>
-        <li>Stream or download, any device</li>
-        <li>Lifetime access, no subscription</li>
-        <li>Future recordings included at no cost</li>
-        <li>From the same voice you just listened to</li>
+    <section class="listening" aria-labelledby="free-listening">
+      <h2 id="free-listening">Free sleep sessions</h2>
+      <ul class="listening-links">
+        <li>
+          <a href="https://superthoughts.com/sessions/still-enough-to-sleep/">
+            <strong>Still Enough to Sleep</strong>
+            <span>45 minutes with about 14 minutes of guidance, followed by music.</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://superthoughts.com/overnight/">
+            <strong>Overnight sleep music</strong>
+            <span>First Snow (8 hours) and Late August (10 hours), with sleep timers.</span>
+          </a>
+        </li>
       </ul>
-      <a class="cta" href="https://buy.stripe.com/14AeVf6RWaq00140pK3Je01" target="_blank" rel="noopener">Get the full program</a>
-      <p class="small" style="margin-top:16px">One-time payment. No subscription. No upsells after this.</p>
-    </div>
-    <ol class="index">
-      <li class="row"><span class="n label">01</span><h3 class="t">Arrival</h3><div class="d"><p>Settling the body, releasing the day.</p></div></li>
-      <li class="row"><span class="n label">02</span><h3 class="t">Body Scan</h3><div class="d"><p>Systematic tension release, head to toes.</p></div></li>
-      <li class="row"><span class="n label">03</span><h3 class="t">Breathing Down</h3><div class="d"><p>4-7-8 and extended exhale patterns.</p></div></li>
-      <li class="row"><span class="n label">04</span><h3 class="t">Quiet Mind</h3><div class="d"><p>Working with racing thoughts, not against them.</p></div></li>
-      <li class="row"><span class="n label">05</span><h3 class="t">Weight and Warmth</h3><div class="d"><p>Autogenic-style heaviness and warmth cues.</p></div></li>
-      <li class="row"><span class="n label">06</span><h3 class="t">Letting Go</h3><div class="d"><p>Releasing the effort to sleep.</p></div></li>
-      <li class="row"><span class="n label">07</span><h3 class="t">Night Waking</h3><div class="d"><p>For middle-of-the-night use.</p></div></li>
-      <li class="row"><span class="n label">08</span><h3 class="t">Rest Without Sleep</h3><div class="d"><p>NSDR for restorative rest anytime.</p></div></li>
-    </ol>
-  </section>
+      <p><a href="./#purchase-access">Already purchased Deep Sleep?</a></p>
+    </section>
+  </main>
 
-  <section class="voices grid" id="voices">
-    <div class="lead"><h2>What listeners say</h2></div>
-    <ul class="quotes">
-      <li><blockquote><p>"This works. I fall asleep and if I wake, I listen and fall right back to sleep. This has been my go-to since I found it. Really good."</p><footer class="label">Krista H., Lexington, KY</footer></blockquote></li>
-      <li><blockquote><p>"I was yawning minutes into it. Nice calming voice. Fabulous sleep. I will use this again and again."</p><footer class="label">Donald D., Palm Springs, CA</footer></blockquote></li>
-      <li><blockquote><p>"I liked the use of light and waves to move through the body. I have trouble with body scans but this was different. Really effective."</p><footer class="label">Marie P., verified listener</footer></blockquote></li>
-    </ul>
-  </section>
+  <footer class="legal-links shell">
+    <a href="privacy.html">Deep Sleep privacy</a>
+    <a href="terms.html">Program terms</a>
+  </footer>
 
-  <section class="final grid" id="final">
-    <div class="lead"><h2>Imagine what eight nights will do.</h2></div>
-    <div class="body measure">
-      <p class="label">You felt it in one session</p>
-      <p>The calm you just experienced? That's the foundation. The full program builds a practice your body carries into every night, every rest.</p>
-      <p><a class="cta" href="https://buy.stripe.com/14AeVf6RWaq00140pK3Je01" target="_blank" rel="noopener">Start the full program, $49</a></p>
-      <p class="small">One payment. Lifetime access. No subscription.</p>
-    </div>
-  </section>
+  <script>
+    const audio = document.getElementById('audio');
+    const play = document.getElementById('play');
+    const status = document.getElementById('status');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalTimeEl = document.getElementById('totalTime');
+    const rewindBtn = document.getElementById('rewindBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const speedBtn = document.getElementById('speedBtn');
+    const muteBtn = document.getElementById('muteBtn');
 
-</main>
+    function setPlaybackState(state) {
+      const playing = state === 'Playing';
+      play.setAttribute('aria-pressed', String(playing));
+      play.setAttribute('aria-label', playing ? 'Pause Deep Sleep' : 'Play Deep Sleep');
+      status.textContent = state;
+    }
 
-<footer class="site wrap">
-  <div class="grid">
-    <div class="a"><span class="wordmark">Superthoughts</span><p class="small">A Superthoughts program. Not medical advice.</p></div>
-    <ul class="b small">
-      <li><a href="index.html">Deep Sleep</a></li>
-      <li><a href="#listen">Listen</a></li>
-      <li><a href="#offer">The program</a></li>
-    </ul>
-    <ul class="c small">
-      <li><a href="mailto:hello@superthoughts.com">hello@superthoughts.com</a></li>
-    </ul>
-    <ul class="d small">
-      <li><a href="privacy.html">Privacy</a></li>
-      <li><a href="terms.html">Terms</a></li>
-      <li>&copy; 2026 Superthoughts</li>
-    </ul>
-  </div>
-</footer>
-
-<script src="field.js" defer></script>
-<script>
-  // Personalize
-  const name = sessionStorage.getItem('st_name');
-  const welcomeEl = document.getElementById('welcomeName');
-  if (name && welcomeEl) welcomeEl.textContent = name;
-
-  // ===== AUDIO PLAYER =====
-  // Play/pause, the analyser, and the status text are owned by field.js (#audio, #play, #status).
-  const audio = document.getElementById('audio');
-  const progressBar = document.getElementById('progressBar');
-  const progressFill = document.getElementById('progressFill');
-  const currentTimeEl = document.getElementById('currentTime');
-  const totalTimeEl = document.getElementById('totalTime');
-  const rewindBtn = document.getElementById('rewindBtn');
-  const forwardBtn = document.getElementById('forwardBtn');
-  const speedBtn = document.getElementById('speedBtn');
-  const muteBtn = document.getElementById('muteBtn');
-
-  // Media Session API
-  if ('mediaSession' in navigator) {
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title: 'Arrival',
-      artist: 'Superthoughts',
-      album: 'Deep Sleep'
-    });
-    navigator.mediaSession.setActionHandler('play', () => { audio.play(); });
-    navigator.mediaSession.setActionHandler('pause', () => { audio.pause(); });
-  }
-
-  function formatTime(s) {
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60);
-    return m + ':' + String(sec).padStart(2, '0');
-  }
-
-  audio.addEventListener('loadedmetadata', () => { totalTimeEl.textContent = formatTime(audio.duration); });
-
-  audio.addEventListener('timeupdate', () => {
-    const pct = (audio.currentTime / audio.duration) * 100;
-    progressFill.style.width = pct + '%';
-    progressBar.setAttribute('aria-valuenow', Math.round(pct) || 0);
-    currentTimeEl.textContent = formatTime(audio.currentTime);
-  });
-
-  audio.addEventListener('ended', () => {
-    // Show gentle post-listen nudge after a pause
-    setTimeout(() => {
-      const postListen = document.getElementById('postListen');
-      if (postListen) postListen.classList.add('show');
-    }, 3000);
-  });
-
-  function seekFromEvent(e) {
-    const rect = progressBar.getBoundingClientRect();
-    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    audio.currentTime = pct * audio.duration;
-  }
-
-  progressBar.addEventListener('click', seekFromEvent);
-  let dragging = false;
-  progressBar.addEventListener('mousedown', (e) => { dragging = true; seekFromEvent(e); });
-  document.addEventListener('mousemove', (e) => { if (dragging) seekFromEvent(e); });
-  document.addEventListener('mouseup', () => { dragging = false; });
-  progressBar.addEventListener('touchstart', (e) => { seekFromEvent(e.touches[0]); }, { passive: true });
-  progressBar.addEventListener('touchmove', (e) => { seekFromEvent(e.touches[0]); }, { passive: true });
-  progressBar.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5); e.preventDefault(); }
-    if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); e.preventDefault(); }
-  });
-
-  rewindBtn.addEventListener('click', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
-  forwardBtn.addEventListener('click', () => { audio.currentTime = Math.min(audio.duration, audio.currentTime + 15); });
-
-  const speeds = [1, 1.25, 1.5, 0.75];
-  let speedIdx = 0;
-  speedBtn.addEventListener('click', () => {
-    speedIdx = (speedIdx + 1) % speeds.length;
-    audio.playbackRate = speeds[speedIdx];
-    speedBtn.textContent = speeds[speedIdx] + 'x';
-  });
-
-  muteBtn.addEventListener('click', () => {
-    audio.muted = !audio.muted;
-    muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
-    muteBtn.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
-  });
-
-  // Track Stripe purchase button clicks
-  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(link => {
-    link.addEventListener('click', () => {
-      if (typeof gtag === 'function') gtag('event', 'begin_checkout', { currency: 'USD', value: 49.00, items: [{ item_name: 'Deep Sleep Program' }] });
-      if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: 'Deep Sleep Program', value: 49.00, currency: 'USD' });
-    });
-  });
-
-  // Track complimentary session play
-  if (audio) {
-    let playTracked = false;
-    audio.addEventListener('play', () => {
-      if (!playTracked) {
-        playTracked = true;
-        if (typeof gtag === 'function') gtag('event', 'audio_play', { event_category: 'engagement', event_label: 'free_session_play' });
-        if (typeof fbq === 'function') fbq('trackCustom', 'AudioPlay', { content_name: 'Deep Sleep Free Session' });
+    play.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => setPlaybackState('Playback unavailable. Try again.'));
+      } else {
+        audio.pause();
       }
     });
-    audio.addEventListener('ended', () => {
-      if (typeof gtag === 'function') gtag('event', 'audio_complete', { event_category: 'engagement', event_label: 'free_session_complete' });
-      if (typeof fbq === 'function') fbq('trackCustom', 'AudioComplete', { content_name: 'Deep Sleep Free Session' });
+
+    audio.addEventListener('play', () => setPlaybackState('Playing'));
+    audio.addEventListener('pause', () => setPlaybackState(audio.ended ? 'Finished' : 'Paused'));
+    audio.addEventListener('ended', () => setPlaybackState('Finished'));
+
+    if ('mediaSession' in navigator && 'MediaMetadata' in window) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: 'Deep Sleep',
+        artist: 'Superthoughts',
+        album: 'Deep Sleep'
+      });
+      navigator.mediaSession.setActionHandler('play', () => { audio.play(); });
+      navigator.mediaSession.setActionHandler('pause', () => { audio.pause(); });
+    }
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return m + ':' + String(sec).padStart(2, '0');
+    }
+
+    function showDuration() {
+      if (Number.isFinite(audio.duration)) totalTimeEl.textContent = formatTime(audio.duration);
+    }
+    audio.addEventListener('loadedmetadata', showDuration);
+    showDuration();
+
+    audio.addEventListener('timeupdate', () => {
+      if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+      const pct = (audio.currentTime / audio.duration) * 100;
+      progressFill.style.width = pct + '%';
+      progressBar.setAttribute('aria-valuenow', Math.round(pct) || 0);
+      currentTimeEl.textContent = formatTime(audio.currentTime);
     });
-  }
-</script>
+
+    function seekFromEvent(e) {
+      if (!Number.isFinite(audio.duration)) return;
+      const rect = progressBar.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = pct * audio.duration;
+    }
+
+    progressBar.addEventListener('click', seekFromEvent);
+    let dragging = false;
+    progressBar.addEventListener('mousedown', (e) => { dragging = true; seekFromEvent(e); });
+    document.addEventListener('mousemove', (e) => { if (dragging) seekFromEvent(e); });
+    document.addEventListener('mouseup', () => { dragging = false; });
+    progressBar.addEventListener('touchstart', (e) => { seekFromEvent(e.touches[0]); }, { passive: true });
+    progressBar.addEventListener('touchmove', (e) => { seekFromEvent(e.touches[0]); }, { passive: true });
+    function skip(seconds) {
+      if (!Number.isFinite(audio.duration)) return;
+      audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + seconds));
+    }
+
+    function handleSeekKey(event) {
+      if (event.key === 'ArrowRight') {
+        skip(5);
+        event.preventDefault();
+      }
+      if (event.key === 'ArrowLeft') {
+        skip(-5);
+        event.preventDefault();
+      }
+    }
+
+    progressBar.addEventListener('keydown', handleSeekKey);
+    play.addEventListener('keydown', handleSeekKey);
+    rewindBtn.addEventListener('click', () => skip(-15));
+    forwardBtn.addEventListener('click', () => skip(15));
+
+    const speeds = [1, 1.25, 1.5, 0.75];
+    let speedIdx = 0;
+    speedBtn.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      audio.playbackRate = speeds[speedIdx];
+      speedBtn.textContent = speeds[speedIdx] + 'x';
+    });
+
+    muteBtn.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
+      muteBtn.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
+    });
+  </script>
 </body>
 </html>
